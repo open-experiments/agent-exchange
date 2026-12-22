@@ -2,7 +2,7 @@ module github.com/parlakisik/agent-exchange/hack/toolgate-harness
 
 go 1.25.0
 
-toolchain go1.26.7
+toolchain go1.26.12
 
 require (
 	github.com/parlakisik/agent-exchange/internal/events v0.0.0
@@ -11,7 +11,7 @@ require (
 )
 
 require (
-	github.com/klauspost/compress v1.18.7 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/nats-io/nats.go v1.37.0 // indirect
 	github.com/nats-io/nkeys v0.4.7 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect
