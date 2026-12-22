@@ -2,7 +2,7 @@ module github.com/parlakisik/agent-exchange/hack/toolgate-harness
 
 go 1.26.0
 
-toolchain go1.26.12
+toolchain go1.27.5
 
 require (
 	github.com/parlakisik/agent-exchange/internal/events v0.0.0
