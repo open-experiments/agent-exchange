@@ -2,7 +2,7 @@ module github.com/parlakisik/agent-exchange/aex-telemetry
 
 go 1.26.0
 
-toolchain go1.26.12
+toolchain go1.27.5
 
 require github.com/parlakisik/agent-exchange/internal/telemetry v0.0.0
 

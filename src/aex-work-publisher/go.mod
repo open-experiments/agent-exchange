@@ -2,7 +2,7 @@ module github.com/parlakisik/agent-exchange/aex-work-publisher
 
 go 1.26.0
 
-toolchain go1.26.12
+toolchain go1.27.5
 
 require (
 	cloud.google.com/go/firestore v1.30.0

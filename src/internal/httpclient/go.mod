@@ -2,7 +2,7 @@ module github.com/parlakisik/agent-exchange/internal/httpclient
 
 go 1.26.0
 
-toolchain go1.26.12
+toolchain go1.27.5
 
 require (
 	github.com/sony/gobreaker v1.0.0
