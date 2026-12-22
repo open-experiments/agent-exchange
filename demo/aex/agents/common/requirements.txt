@@ -6,5 +6,5 @@ langchain>=0.2.0
 langchain-core>=0.2.0
 
 # LLM providers (Claude and Gemini only)
-langchain-anthropic>=0.2.0
+langchain-anthropic>=1.9.1
 langchain-google-genai>=2.0.0
