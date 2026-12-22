@@ -55,9 +55,13 @@ updates:
       day: "monday"
       time: "04:00"
     groups:
-      # Majors are grouped too: the demos share the same few packages, so
-      # ungrouped majors open one PR per package per agent directory.
+      # Majors are grouped too: every agent includes common/requirements.txt, so
+      # ungrouped updates open the same PR once per agent directory.
+      pip-security:
+        applies-to: security-updates
+        patterns: ["*"]
       pip-all:
+        applies-to: version-updates
         patterns: ["*"]
 
   - package-ecosystem: "github-actions"
