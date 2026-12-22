@@ -1,4 +1,4 @@
-FROM golang:1.26.12-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN go mod download
 RUN CGO_ENABLED=0 GOOS=linux go build -o /credentials-provider ./src/main.go
 
 # Final stage
-FROM alpine:3.19
+FROM alpine:3.25
 
 RUN apk --no-cache upgrade && apk --no-cache add ca-certificates
 
