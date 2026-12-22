@@ -1,5 +1,5 @@
 # Dockerfile for Moltbot Demo Agents
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ARG AGENT_DIR
 
