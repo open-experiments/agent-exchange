@@ -1,26 +1,62 @@
+# Dependabot version updates.
+#
+# Directories use globs so new services and demos are picked up without
+# editing this file. AP2/ is an upstream submodule and is left out on purpose.
+#
+# Minor and patch bumps are grouped into one PR per ecosystem per week, across
+# all directories. This matters for Go: the services pull src/internal/* in
+# through local replace directives, so a shared dependency must move in every
+# module at once or the builds disagree. Major bumps still arrive one per PR.
 version: 2
 updates:
-  # Check for dependency updates weekly
-  - package-ecosystem: "pip"
-    directory: "/"
+  - package-ecosystem: "gomod"
+    directories:
+      - "/src/*"
+      - "/src/internal/*"
+      - "/hack/*"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "04:00"
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "04:00"
+    open-pull-requests-limit: 10
+    groups:
+      go-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      go-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "docker"
-    directory: "/"
+    directories:
+      - "/src/*"
+      - "/src/*/build"
+      - "/demo/*/agents"
+      - "/demo/*/ui"
+      - "/demo/moltbot_integration/mock-moltbook"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "04:00"
+    groups:
+      docker-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pip"
+    directories:
+      - "/demo/*/agents/*"
+      - "/demo/*/ui"
+      - "/demo/moltbot_integration/mock-moltbook"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+    groups:
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -28,3 +64,7 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "04:00"
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
