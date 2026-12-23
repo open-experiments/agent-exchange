@@ -6,7 +6,8 @@
 # Minor and patch bumps are grouped into one PR per ecosystem per week, across
 # all directories. This matters for Go: the services pull src/internal/* in
 # through local replace directives, so a shared dependency must move in every
-# module at once or the builds disagree. Major bumps still arrive one per PR.
+# module at once or the builds disagree. Major bumps still arrive one per PR,
+# except for the pip demos, where they join the same group.
 version: 2
 updates:
   - package-ecosystem: "gomod"
@@ -54,9 +55,14 @@ updates:
       day: "monday"
       time: "04:00"
     groups:
-      pip-minor-patch:
+      # Majors are grouped too: every agent includes common/requirements.txt, so
+      # ungrouped updates open the same PR once per agent directory.
+      pip-security:
+        applies-to: security-updates
         patterns: ["*"]
-        update-types: ["minor", "patch"]
+      pip-all:
+        applies-to: version-updates
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
